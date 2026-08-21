@@ -1,0 +1,125 @@
+.auth-container {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 70vh;
+
+  padding: 20px;
+}
+
+.auth-form {
+  background: #fffdf5;
+
+  padding: 40px;
+
+  width: 100%;
+  max-width: 420px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+
+  border: 3px solid #2d2a26;
+
+  border-radius: 18px 9px 20px 12px;
+
+  box-shadow: 8px 8px 0 #2d2a26;
+
+  position: relative;
+
+  transform: rotate(-0.5deg);
+}
+
+.auth-form::before {
+  content: '✦';
+
+  position: absolute;
+
+  top: -20px;
+  right: 25px;
+
+  font-size: 45px;
+
+  color: #ff6b4a;
+
+  transform: rotate(15deg);
+}
+
+.auth-form::after {
+  content: '✿';
+
+  position: absolute;
+
+  bottom: -25px;
+  left: -20px;
+
+  font-size: 45px;
+
+  color: #8ecae6;
+}
+
+.auth-form h2 {
+  text-align: center;
+
+  font-family: 'Permanent Marker', cursive;
+
+  font-size: 2.4rem;
+
+  margin-bottom: 10px;
+}
+
+.auth-form input {
+  padding: 15px;
+
+  background: #fffdf5;
+
+  border: 2px solid #2d2a26;
+
+  border-radius: 12px 6px 10px 8px;
+
+  font-family: 'Patrick Hand', cursive;
+
+  font-size: 19px;
+
+  color: #2d2a26;
+
+  outline: none;
+
+  transition: all 0.2s ease;
+}
+
+.auth-form input:focus {
+  background: #fff4cf;
+
+  transform: translate(2px, 2px);
+
+  box-shadow: 3px 3px 0 #2d2a26;
+}
+
+.auth-form p {
+  text-align: center;
+
+  margin-top: 15px;
+
+  color: #61594f;
+
+  font-size: 16px;
+}
+
+.auth-form a {
+  color: #ff6b4a;
+
+  font-family: 'Patrick Hand', cursive;
+
+  font-size: 18px;
+
+  font-weight: 700;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}
