@@ -23,7 +23,7 @@
       "react-app"
     ]
   },
-  "proxy": "http://localhost:5000",
+  "proxy": "https://e-shop-ztpp.onrender.com",
   "browserslist": {
     "production": [
       ">0.2%",
