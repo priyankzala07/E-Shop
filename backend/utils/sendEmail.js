@@ -1,15 +1,14 @@
 const nodemailer = require('nodemailer');
 const dns = require('dns');
 
-// Prefer IPv4 because the deployment environment may not have IPv6 access
 if (typeof dns.setDefaultResultOrder === 'function') {
   dns.setDefaultResultOrder('ipv4first');
 }
 
 const transporter = nodemailer.createTransport({
   host: 'smtp.gmail.com',
-  port: 587,
-  secure: false,
+  port: 465,
+  secure: true,
   family: 4,
 
   auth: {
@@ -28,12 +27,6 @@ const transporter = nodemailer.createTransport({
 
 const sendEmail = async ({ email, subject, message }) => {
   try {
-    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
-      throw new Error(
-        'GMAIL_USER or GMAIL_PASS environment variable is missing'
-      );
-    }
-
     console.log(`Sending email to: ${email}`);
 
     const info = await transporter.sendMail({
@@ -48,9 +41,10 @@ const sendEmail = async ({ email, subject, message }) => {
     return true;
   } catch (error) {
     console.error('Email sending failed:', error);
-
     return false;
   }
 };
 
-module.exports = sendEmail;
+module.exports = sendEmail;git add backend/utils/sendEmail.js
+git commit -m "Use Gmail SMTPS over IPv4"
+git push origin main
