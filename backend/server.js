@@ -12,19 +12,34 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  'https://e-shop-3-vj7t.onrender.com'
+];
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    console.log('CORS Request Origin:', origin);
+
+    // Allow requests without an Origin header
+    if (!origin) {
       return callback(null, true);
     }
 
-    return callback(new Error('Not allowed by CORS'));
+    // Remove trailing slash before comparison
+    const cleanOrigin = origin.replace(/\/$/, '');
+
+    if (allowedOrigins.includes(cleanOrigin)) {
+      return callback(null, true);
+    }
+
+    console.error('CORS blocked origin:', origin);
+    return callback(new Error(`Not allowed by CORS: ${origin}`));
   },
-  credentials: true
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+app.options('*', cors());   
 
 app.use(express.json());
 

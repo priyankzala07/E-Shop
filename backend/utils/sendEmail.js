@@ -1,9 +1,16 @@
 const nodemailer = require('nodemailer');
+const dns = require('dns');
+
+// Prefer IPv4 because the deployment environment may not have IPv6 access
+if (typeof dns.setDefaultResultOrder === 'function') {
+  dns.setDefaultResultOrder('ipv4first');
+}
 
 const transporter = nodemailer.createTransport({
   host: 'smtp.gmail.com',
   port: 587,
   secure: false,
+  family: 4,
 
   auth: {
     user: process.env.GMAIL_USER,
@@ -30,7 +37,7 @@ const sendEmail = async ({ email, subject, message }) => {
     console.log(`Sending email to: ${email}`);
 
     const info = await transporter.sendMail({
-      from: `"ShopNest" <${process.env.GMAIL_USER}>`,
+      from: `"E-Shop" <${process.env.GMAIL_USER}>`,
       to: email,
       subject,
       html: message
