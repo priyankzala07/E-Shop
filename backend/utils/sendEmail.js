@@ -45,6 +45,4 @@ const sendEmail = async ({ email, subject, message }) => {
   }
 };
 
-module.exports = sendEmail;git add backend/utils/sendEmail.js
-git commit -m "Use Gmail SMTPS over IPv4"
-git push origin main
+module.exports = sendEmail;
