@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "0.1.0",
-  "author": "Shivansh Vasu",
+  "author": "Priyank Zala",
   "private": true,
   "dependencies": {
     "@reduxjs/toolkit": "^2.1.0",
@@ -23,7 +23,6 @@
       "react-app"
     ]
   },
-  "proxy": "https://e-shop-ztpp.onrender.com",
   "browserslist": {
     "production": [
       ">0.2%",
