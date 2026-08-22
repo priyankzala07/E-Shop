@@ -1,11 +1,5 @@
 const { BrevoClient } = require('@getbrevo/brevo');
 
-const brevo = new BrevoClient({
-  apiKey: process.env.BREVO_API_KEY,
-  timeoutInSeconds: 30,
-  maxRetries: 2
-});
-
 const sendEmail = async ({ email, subject, message }) => {
   try {
     if (!process.env.BREVO_API_KEY) {
@@ -17,6 +11,12 @@ const sendEmail = async ({ email, subject, message }) => {
         'BREVO_SENDER_EMAIL environment variable is missing'
       );
     }
+
+    const brevo = new BrevoClient({
+      apiKey: process.env.BREVO_API_KEY,
+      timeoutInSeconds: 30,
+      maxRetries: 2
+    });
 
     console.log(`Sending email to: ${email}`);
 
@@ -42,7 +42,6 @@ const sendEmail = async ({ email, subject, message }) => {
     );
 
     return true;
-
   } catch (error) {
     console.error('Brevo email sending failed:', error);
 
