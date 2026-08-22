@@ -1,46 +1,51 @@
-const nodemailer = require('nodemailer');
-const dns = require('dns');
+const { BrevoClient } = require('@getbrevo/brevo');
 
-if (typeof dns.setDefaultResultOrder === 'function') {
-  dns.setDefaultResultOrder('ipv4first');
-}
-
-const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
-  port: 465,
-  secure: true,
-  family: 4,
-
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_PASS
-  },
-
-  connectionTimeout: 30000,
-  greetingTimeout: 30000,
-  socketTimeout: 30000,
-
-  tls: {
-    minVersion: 'TLSv1.2'
-  }
+const brevo = new BrevoClient({
+  apiKey: process.env.BREVO_API_KEY,
+  timeoutInSeconds: 30,
+  maxRetries: 2
 });
 
 const sendEmail = async ({ email, subject, message }) => {
   try {
+    if (!process.env.BREVO_API_KEY) {
+      throw new Error('BREVO_API_KEY environment variable is missing');
+    }
+
+    if (!process.env.BREVO_SENDER_EMAIL) {
+      throw new Error(
+        'BREVO_SENDER_EMAIL environment variable is missing'
+      );
+    }
+
     console.log(`Sending email to: ${email}`);
 
-    const info = await transporter.sendMail({
-      from: `"E-Shop" <${process.env.GMAIL_USER}>`,
-      to: email,
+    const result = await brevo.transactionalEmails.sendTransacEmail({
+      sender: {
+        name: process.env.BREVO_SENDER_NAME || 'E-Shop',
+        email: process.env.BREVO_SENDER_EMAIL
+      },
+
+      to: [
+        {
+          email
+        }
+      ],
+
       subject,
-      html: message
+
+      htmlContent: message
     });
 
-    console.log(`Email sent successfully: ${info.messageId}`);
+    console.log(
+      `Email sent successfully. Message ID: ${result.messageId}`
+    );
 
     return true;
+
   } catch (error) {
-    console.error('Email sending failed:', error);
+    console.error('Brevo email sending failed:', error);
+
     return false;
   }
 };
